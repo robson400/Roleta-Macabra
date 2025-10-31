@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Creepster&display=swap');
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: "Creepster", cursive;
+  text-align: center;
+  overflow: hidden;
+  transition: background 0.5s;
+}
+
+h1 {
+  color: orange;
+  text-shadow: 0 0 10px red;
+  margin-top: 30px;
+}
+
+.roleta-container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: 80px auto;
+}
+
+.roleta {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 5px solid #ff7518;
+  background-image: url("img/roleta.png");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(0deg);
+  transition: transform 2s cubic-bezier(0.3, 1.4, 0.3, 1);
+  position: relative;
+}
+
+/* Contêiner central para as opções */
+.opcoes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  rotate: 270deg; /* Ajusta a rotação inicial para alinhar as opções */
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+/* Cada opção posicionada radialmente */
+.opcao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 50%;
+  transform-origin: 0% center;
+  font-size: 1.1em;
+  white-space: nowrap;
+  /* font-weight: bold; */
+  width: 45%;
+  text-shadow: 0 0 5px black;
+}
+
+/* 12 posições, 360° / 12 = 30° por opção */
+.opcao:nth-child(1)  { transform: rotate(0deg) translateX(15px); color: orange; }
+.opcao:nth-child(2)  { transform: rotate(30deg) translateX(15px); color: orange; }
+.opcao:nth-child(3)  { transform: rotate(60deg) translateX(15px); color: orange; }
+.opcao:nth-child(4)  { transform: rotate(90deg) translateX(15px); color: orange; }
+.opcao:nth-child(5)  { transform: rotate(120deg) translateX(15px); color: orange; }
+.opcao:nth-child(6)  { transform: rotate(150deg) translateX(15px); color: white; }
+.opcao:nth-child(7)  { transform: rotate(180deg) translateX(15px); color: orange; }
+.opcao:nth-child(8)  { transform: rotate(210deg) translateX(15px); color: orange; }
+.opcao:nth-child(9)  { transform: rotate(240deg) translateX(15px); color: orange; }
+.opcao:nth-child(10) { transform: rotate(270deg) translateX(15px); color: orange; }
+.opcao:nth-child(11) { transform: rotate(300deg) translateX(15px); color: orange; }
+.opcao:nth-child(12) { transform: rotate(330deg) translateX(15px); color: white; }
+
+.ponteiro {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2em;
+}
+
+/* --- BLOCO DE ESCOLHA --- */
+#container-game {
+  display: none; /* começa invisível */
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+#select-container {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+}
+
+.botao-escolha {
+  background: orange;
+  color: black;
+  font-family: "Creepster", cursive;
+  font-size: 1.5em;
+  padding: 20px 40px;
+  border: 3px solid red;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 0 15px red;
+  transition: transform 0.2s, background 0.3s, box-shadow 0.3s;
+}
+
+.botao-escolha:hover {
+  transform: scale(1.1);
+  background: crimson;
+  color: white;
+  box-shadow: 0 0 25px crimson;
+}
+
+/* Classe para esconder a roleta */
+.hidden {
+  display: none !important;
+}
+
+
+.mensagem {
+  font-size: 1.5em;
+  margin-top: 50px;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.glitch {
+  animation: glitch 0.1s infinite;
+}
+
+@keyframes glitch {
+  0% { background: #000; }
+  50% { background: #111; }
+  100% { background: #000; }
+}
